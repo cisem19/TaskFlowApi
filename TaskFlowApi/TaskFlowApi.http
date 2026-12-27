@@ -1,11 +1,29 @@
 @TaskFlowApi_HostAddress = http://localhost:5246
 
-GET {{TaskFlowApi_HostAddress}}/openapi/v1.json
+### 1. Yeni Kategori Ekle (POST)
+POST {{TaskFlowApi_HostAddress}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "Okul Projeleri"
+}
+
+### 2. Tüm Kategorileri Listele (GET)
+GET {{TaskFlowApi_HostAddress}}/api/categories
 Accept: application/json
 
-###
+### 3. Yeni Görev Ekle (POST)
+POST {{TaskFlowApi_HostAddress}}/api/tasks
+Content-Type: application/json
 
-GET {{TaskFlowApi_HostAddress}}/weatherforecast/
+{
+  "title": "API testini tamamla",
+  "description": "TaskFlowApi üzerinde POST ve GET isteklerini dene",
+  "isCompleted": false,
+  "priority": 2,
+  "categoryId": 1
+}
+
+### 4. Tüm Görevleri Listele (GET)
+GET {{TaskFlowApi_HostAddress}}/api/tasks
 Accept: application/json
-
-###
