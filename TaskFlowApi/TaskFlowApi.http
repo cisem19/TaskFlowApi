@@ -27,3 +27,19 @@ Content-Type: application/json
 ### 4. Tüm Görevleri Listele (GET)
 GET {{TaskFlowApi_HostAddress}}/api/tasks
 Accept: application/json
+
+### 5. Bir Görevi Güncelle (PUT)
+PUT {{TaskFlowApi_HostAddress}}/api/tasks/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "API testini tamamla (Güncellendi)",
+  "description": "PUT isteği ile görev tamamlandı olarak işaretlendi",
+  "isCompleted": true,
+  "priority": 3,
+  "categoryId": 1
+}
+
+### 6. Bir Görevi Sil (DELETE)
+DELETE {{TaskFlowApi_HostAddress}}/api/tasks/1
